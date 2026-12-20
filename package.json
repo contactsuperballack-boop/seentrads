@@ -1,0 +1,12 @@
+{
+  "name": "seentrads",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Seentrads Clothing website and WhatsApp assistant",
+  "scripts": {
+    "test": "node --test tests/whatsapp.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
