@@ -8,6 +8,7 @@
 //   WHATSAPP_PHONE_NUMBER_ID  the phone number ID from Meta (not the phone number itself)
 //   META_APP_SECRET           app secret, used to check that requests really come from Meta
 //   ANTHROPIC_API_KEY         Claude API key
+//   PRODUCTS_CSV_URL, ORDERS_WEBHOOK_URL, ORDERS_KEY   Google Sheet connection (see docs)
 // Optional:
 //   ANTHROPIC_MODEL           default claude-haiku-5-5
 //   OWNER_WHATSAPP            number (digits, with country code) to ping when a human is needed
@@ -15,7 +16,7 @@
 //   SITE_URL                  default https://seentrads.vercel.app
 
 const crypto = require('crypto');
-const { buildSystemPrompt } = require('./_knowledge.js');
+const { respond } = require('./_brain.js');
 
 const GRAPH = 'https://graph.facebook.com/v21.0';
 const HISTORY_TURNS = 12;
@@ -138,39 +139,6 @@ async function markRead(id) {
   } catch (e) { /* cosmetic only */ }
 }
 
-function toClaudeMessages(turns, userText) {
-  const out = [];
-  for (const t of [...turns, { role: 'user', content: userText }]) {
-    if (!t.content) continue;
-    const last = out[out.length - 1];
-    if (last && last.role === t.role) last.content += '\n' + t.content;
-    else out.push({ role: t.role, content: t.content });
-  }
-  while (out.length && out[0].role !== 'user') out.shift();
-  return out;
-}
-
-async function askClaude(turns, userText) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 20000);
-  try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      signal: ctl.signal,
-      headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5',
-        max_tokens: 500,
-        system: buildSystemPrompt(),
-        messages: toClaudeMessages(turns, userText),
-      }),
-    });
-    if (!r.ok) throw new Error('Anthropic ' + r.status + ' ' + (await r.text()));
-    const j = await r.json();
-    return (j.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
-  } finally { clearTimeout(timer); }
-}
-
 async function handleMessage(m, profileName) {
   const from = m.from;
   if (await alreadySeen(m.id)) return;
@@ -183,13 +151,13 @@ async function handleMessage(m, profileName) {
   const turns = await loadHistory(from);
   let reply, handoff = false;
   try {
-    reply = await askClaude(turns, profileName ? `(Customer WhatsApp name: ${profileName})\n${text}` : text);
+    const r = await respond({ channel: 'whatsapp', userId: from, userText: profileName ? `(Customer WhatsApp name: ${profileName})\n${text}` : text, history: turns });
+    reply = r.text; handoff = r.handoff;
     if (!reply) throw new Error('empty reply');
   } catch (e) {
     console.error('assistant failed', e.message);
     reply = FALLBACK; handoff = true;
   }
-  if (/\[HANDOFF\]/i.test(reply)) { handoff = true; reply = reply.replace(/\s*\[HANDOFF\]\s*/gi, ' ').trim(); }
 
   await sendWhatsApp(from, reply);
   await saveHistory(from, [...turns, { role: 'user', content: text }, { role: 'assistant', content: reply }]);
@@ -236,4 +204,4 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.config = { api: { bodyParser: false } };
-module.exports._test = { mem, metaEscape, toClaudeMessages };
+module.exports._test = { mem, metaEscape };

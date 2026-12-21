@@ -29,8 +29,15 @@
   }
  ],
  "functions": {
-  "api/whatsapp.js": {
-   "maxDuration": 30
+  "api/*.js": {
+   "maxDuration": 30,
+   "includeFiles": "skills/**"
   }
- }
+ },
+ "rewrites": [
+  {
+   "source": "/order/:id",
+   "destination": "/api/order?id=:id"
+  }
+ ]
 }

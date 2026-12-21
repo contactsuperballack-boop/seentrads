@@ -768,10 +768,12 @@ var P=[
 {id:'st-tex-002',c:'textiles',n:'Textile ST-TEX-002',img:'f4'}];
 function $(i){return document.getElementById(i)}
 /* Prices: add an entry per product id, e.g. PRICE['st-cap-001']='12,500'. Until then the site shows "Price on enquiry". */
-var PRICE={};
-function priceTxt(p){return PRICE[p.id]?'₦ '+PRICE[p.id]:'Price on enquiry'}
+var PRICE={},SOLD={};
+function priceTxt(p){return SOLD[p.id]?'Sold out':PRICE[p.id]?'₦ '+PRICE[p.id]:'Price on enquiry'}
+function refreshPrices(){document.querySelectorAll('[data-pr]').forEach(function(e){var p=P.filter(function(x){return x.id===e.getAttribute('data-pr')})[0];if(p)e.textContent=priceTxt(p)})}
+if(window.fetch&&location.protocol.indexOf('http')===0)fetch('/api/products').then(function(r){return r.ok?r.json():[]}).then(function(a){a.forEach(function(x){if(x.price)PRICE[x.id]=x.price;if(x.soldOut)SOLD[x.id]=1});refreshPrices()}).catch(function(){});
 function desc(p){var a=AL[p.img]||p.n;return a.charAt(0).toUpperCase()+a.slice(1)+'.'+(p.s?' Sizes '+p.s.slice(0,-1).join(', ')+' and '+p.s[p.s.length-1]+'.':'')}
-function card(p){return '<a class="p fu" href="#p-'+p.id+'"><div class="im">'+im(p.img)+'</div><div class="pr"><h3 class="ser">'+p.n+'</h3><div class="eyebrow mute">'+priceTxt(p)+'</div></div></a>'}
+function card(p){return '<a class="p fu" href="#p-'+p.id+'"><div class="im">'+im(p.img)+'</div><div class="pr"><h3 class="ser">'+p.n+'</h3><div class="eyebrow mute" data-pr="'+p.id+'">'+priceTxt(p)+'</div></div></a>'}
 $('feat').innerHTML=['st-cap-001','st-jal-006','st-fab-001','st-jal-007'].map(function(i){return card(P.filter(function(x){return x.id===i})[0])}).join('');hyd($('feat'));fu($('feat'));
 
 function renderShop(c){
@@ -792,7 +794,7 @@ function renderPdp(id){
  function acc(t,b){return '<div class="acc"><button aria-expanded="false">'+t+'<i></i></button><div class="ap"><div><p class="mute">'+b+'</p></div></div></div>'}
  $('pdp').innerHTML='<div class="eyebrow mute" style="margin-bottom:24px"><a href="#home" style="border-bottom:1px solid">Home</a> / <a href="#shop-'+p.c+'" style="border-bottom:1px solid">'+CAT[p.c]+'</a> / '+p.n+'</div>'+
  '<div class="pdp"><div class="pm fu">'+im(p.img)+'</div>'+
- '<div class="pi fu"><h1 class="ser" style="font-size:clamp(36px,5vw,68px);line-height:1;margin:0 0 12px">'+p.n+'</h1><div class="eyebrow mute" style="margin-bottom:24px">'+priceTxt(p)+'</div>'+
+ '<div class="pi fu"><h1 class="ser" style="font-size:clamp(36px,5vw,68px);line-height:1;margin:0 0 12px">'+p.n+'</h1><div class="eyebrow mute" data-pr="'+p.id+'" style="margin-bottom:24px">'+priceTxt(p)+'</div>'+
  '<p class="mute" style="margin:0 0 28px">'+desc(p)+'</p>'+sz+
  '<div class="qty"><button id="qm" aria-label="Decrease quantity">−</button><span id="qv">1</span><button id="qp" aria-label="Increase quantity">+</button></div>'+
  '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px"><button class="btn" id="add" style="background:var(--fg);color:var(--bg);flex:1;min-width:200px">Add to cart</button><a class="btn" href="'+wa(p.n)+'" target="_blank" rel="noopener" style="flex:1;min-width:200px;text-align:center">Order on WhatsApp</a></div>'+
@@ -803,6 +805,7 @@ function renderPdp(id){
  $('qm').onclick=function(){sel.q=Math.max(1,sel.q-1);$('qv').textContent=sel.q};
  $('qp').onclick=function(){sel.q=Math.min(9,sel.q+1);$('qv').textContent=sel.q};
  $('add').onclick=function(){
+  if(SOLD[sel.p.id]){toast('Sold out. Message us for alternatives');return}
   var f=cart.filter(function(i){return i.id===sel.p.id&&i.s===sel.s})[0];
   if(f)f.q+=sel.q;else cart.push({id:sel.p.id,n:sel.p.n,s:sel.s,q:sel.q});
   cc();toast('Added to cart')};
@@ -1070,6 +1073,57 @@ function route(){
  if(el)el.scrollIntoView();else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();
+</script>
+<style>
+#cwb{position:fixed;right:clamp(14px,2vw,28px);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:80;width:58px;height:58px;border:0;border-radius:0;background:#0D0C0A;color:#F6F3EC;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s}
+#cwb:hover{transform:translateY(-3px)}#cwb svg{width:24px;height:24px}
+#cwb i{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#CDAA6C;box-shadow:0 0 0 0 rgba(205,170,108,.6);animation:cwp 2.4s infinite}
+@keyframes cwp{70%{box-shadow:0 0 0 9px rgba(205,170,108,0)}100%{box-shadow:0 0 0 0 rgba(205,170,108,0)}}
+#cw{position:fixed;right:clamp(14px,2vw,28px);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:81;width:380px;max-width:calc(100vw - 28px);height:min(600px,calc(100dvh - 130px));display:none;flex-direction:column;background:var(--bg,#F6F3EC);color:var(--fg,#0D0C0A);border:1px solid var(--mist,#DFD9CC);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+#cw.on{display:flex}
+#cw header{position:static;height:auto;margin:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;background:#0D0C0A;color:#F6F3EC;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+#cw header b{font:400 20px/1 'Bodoni Moda',Georgia,serif;letter-spacing:-.02em;display:block}#cw header small{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#CDAA6C}
+#cw header button{background:none;border:0;color:inherit;font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+#cwm{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+#cwm div{max-width:86%;padding:11px 14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+#cwm .a{align-self:flex-start;background:#EFE9DD;color:#0D0C0A}#cwm .u{align-self:flex-end;background:#0D0C0A;color:#F6F3EC}
+#cwm a{color:inherit;text-decoration:underline;text-underline-offset:3px}#cwm .a a{color:#8A6A35}
+#cwm .t{display:flex;gap:4px;align-items:center;padding:14px}#cwm .t span{width:6px;height:6px;border-radius:50%;background:#58554D;animation:cwd 1.2s infinite}#cwm .t span:nth-child(2){animation-delay:.15s}#cwm .t span:nth-child(3){animation-delay:.3s}
+@keyframes cwd{0%,60%,100%{opacity:.25}30%{opacity:1}}
+#cwc{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}#cwc button{background:none;border:1px solid var(--fg,#0D0C0A);color:inherit;padding:8px 14px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}#cwc button:hover{background:#0D0C0A;color:#F6F3EC}
+#cwf{display:flex;border-top:1px solid var(--mist,#DFD9CC)}#cwf input{flex:1;border:0;background:transparent;color:inherit;padding:16px 18px;font:inherit;font-size:16px;outline:0;min-width:0}
+#cwf button{border:0;background:#0D0C0A;color:#F6F3EC;padding:0 22px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}#cwf button:disabled{opacity:.5}
+@media(max-width:560px){#cw{inset:0;width:auto;max-width:none;height:auto;border:0}#cwb.hide{display:none}}
+@media(prefers-reduced-motion:reduce){#cwb i{animation:none}}
+</style>
+<button id="cwb" aria-label="Chat with Seentrads, online 24/7" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><i></i></button>
+<section id="cw" role="dialog" aria-label="Seentrads chat" aria-modal="false"><header><div><b>Seentrads</b><small>Assistant · online 24/7</small></div><button id="cwx" aria-label="Close chat">×</button></header>
+<div id="cwm" aria-live="polite"></div><div id="cwc"></div>
+<form id="cwf" autocomplete="off"><input id="cwi" type="text" maxlength="600" placeholder="Ask about a product or order" aria-label="Your message"><button type="submit">Send</button></form></section>
+<script>
+(function(){
+ var KEY='st_chat_v1',hist=[],busy=false,b=document.getElementById('cwb'),w=document.getElementById('cw'),m=document.getElementById('cwm'),f=document.getElementById('cwf'),inp=document.getElementById('cwi'),chips=document.getElementById('cwc');
+ try{hist=JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch(e){}
+ function save(){try{sessionStorage.setItem(KEY,JSON.stringify(hist.slice(-20)))}catch(e){}}
+ function line(role,text){var d=document.createElement('div');d.className=role==='user'?'u':'a';
+  String(text).split(/(https?:\/\/[^\s]+)/).forEach(function(part){
+   if(/^https?:\/\//.test(part)){var tail=(part.match(/[.,;:!?)]+$/)||[''])[0],url=part.slice(0,part.length-tail.length),a=document.createElement('a');a.href=url;a.textContent=url.replace(/^https?:\/\//,'');
+    if(url.indexOf(location.origin)===0){a.addEventListener('click',function(){if(window.innerWidth<=560)toggle(false)})}else{a.target='_blank';a.rel='noopener'}
+    d.appendChild(a);if(tail)d.appendChild(document.createTextNode(tail))}else d.appendChild(document.createTextNode(part))});
+  m.appendChild(d);m.scrollTop=m.scrollHeight;return d}
+ function typing(on){var t=document.getElementById('cwt');if(on&&!t){t=document.createElement('div');t.id='cwt';t.className='a t';t.innerHTML='<span></span><span></span><span></span>';m.appendChild(t);m.scrollTop=m.scrollHeight}else if(!on&&t)t.remove()}
+ function toggle(o){w.classList.toggle('on',o);b.classList.toggle('hide',o);b.setAttribute('aria-expanded',o);if(o){if(!m.children.length)start();setTimeout(function(){inp.focus()},50)}}
+ function start(){line('assistant','Hello, welcome to Seentrads. Ask about our textiles, fabrics, jalabiya or Hulla caps, or place an order. We reply any time, day or night.');hist.forEach(function(t){line(t.role,t.content)});
+  if(!hist.length)['Hulla caps','Jalabiya','Cap sizes','Place an order'].forEach(function(c){var x=document.createElement('button');x.type='button';x.textContent=c;x.onclick=function(){send(c==='Place an order'?'I want to place an order':c==='Cap sizes'?'How do I choose a Hulla cap size?':'Show me '+c.toLowerCase())};chips.appendChild(x)})}
+ function send(text){text=String(text||'').trim();if(!text||busy)return;busy=true;chips.innerHTML='';line('user',text);inp.value='';typing(true);
+  var past=hist.slice(-10);
+  fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:past})}).then(function(r){return r.json()}).then(function(j){
+   typing(false);var rep=j.reply||'Sorry, something went wrong. Please message us on WhatsApp +234 704 401 4405.';line('assistant',rep);hist.push({role:'user',content:text},{role:'assistant',content:rep});save();
+  }).catch(function(){typing(false);line('assistant','I could not connect just now. Please message us on WhatsApp: https://wa.me/2347044014405')}).then(function(){busy=false;inp.focus()})}
+ b.addEventListener('click',function(){toggle(true)});document.getElementById('cwx').addEventListener('click',function(){toggle(false)});
+ f.addEventListener('submit',function(e){e.preventDefault();send(inp.value)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('on'))toggle(false)});
+})();
 </script>
 <script>
 /* Tracking: paste your IDs below. Nothing loads until an ID is set. */

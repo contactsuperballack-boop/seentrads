@@ -57,7 +57,7 @@ test('valid message gets a Claude reply sent back on WhatsApp', async () => {
   await handler(post(payload('m2', 'Are you open now?')), res);
   assert.equal(res.code, 200);
   const claude = calls.find((c) => String(c.url).includes('anthropic.com'));
-  assert.ok(claude.body.system.includes('ST-CAP-001'), 'catalogue is in the prompt');
+  assert.ok(claude.body.system[0].text.includes('ST-CAP-001'), 'catalogue is in the prompt');
   assert.equal(claude.body.messages[0].role, 'user');
   assert.ok(claude.body.messages[0].content.includes('Are you open now?'));
   const sent = calls.filter((c) => String(c.url).includes('/12345/messages') && c.body.type === 'text');
