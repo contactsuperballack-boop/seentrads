@@ -12,7 +12,7 @@ const chat = require('../api/chat.js');
 const products = require('../api/products.js');
 const order = require('../api/order.js');
 
-const CSV = 'Tag,Type,Description,Sizes,Price (NGN),Status\r\nST-CAP-001,Hulla Cap,"Navy, tan cap",22.5 23,"12,500",\r\nST-JAL-006,Jalabiya,,,"45,000",Sold out\r\n';
+const CSV = 'Tag,Type,Description,Sizes,Price (NGN),Status\r\nST-CAP-001,Hulla Cap,"Navy, tan cap",22.5 23,"12,500",\r\nST-JAL-006,Jalabiya,,,"45,000",Sold out\r\nST-JAL-001,Jalabiya,,,"30,000",\r\n';
 function res() { const r = { code: 0, body: null, headers: {} }; r.status = (c) => { r.code = c; return r; }; r.json = (b) => { r.body = b; return r; }; r.send = (b) => { r.body = b; return r; }; r.setHeader = (k, v) => { r.headers[k] = v; }; return r; }
 
 // fake network: sheet csv, Apps Script, Claude (scripted)
@@ -116,4 +116,41 @@ test('order page escapes customer text, shows first name only, hides phone', asy
 test('order page 404s on malformed ids without calling the sheet', async () => {
   const log = net([]); const r = res(); await order({ query: { id: '../etc' } }, r);
   assert.equal(r.code, 404); assert.equal(log.length, 0);
+});
+
+test('search_products filters by type, size and budget and skips sold-out items', async () => {
+  catalog._reset();
+  const log = net([tool('search_products', { type: 'jalabiya', max_price: 50000 }), text('Here are two.')]);
+  await chat({ method: 'POST', headers: {}, body: { message: 'jalabiya under 50k' } }, res());
+  const back = log.filter((l) => l.u.includes('anthropic.com'))[1].body.messages.pop();
+  const r = JSON.parse(back.content[0].content);
+  assert.equal(r.ok, true); assert.equal(r.count, 1); assert.ok(/^ST-JAL-/.test(r.products[0].tag));
+  assert.ok(!JSON.stringify(r).includes('SOLD'));
+});
+
+test('show_photos attaches real catalogue photos to the chat reply and skips sold-out tags', async () => {
+  catalog._reset();
+  net([tool('show_photos', { tags: ['ST-CAP-001', 'ST-JAL-006', 'ST-NOPE-9'] }), text('Here are the photos.')]);
+  const r = res(); await chat({ method: 'POST', headers: {}, body: { message: 'show me' } }, r);
+  assert.deepEqual(r.body.photos.map((p) => p.tag), ['ST-CAP-001']);
+  assert.ok(r.body.photos[0].url.endsWith('/assets/img/st-cap-001.webp'));
+});
+
+test('book_visit writes a visit row through the sheet', async () => {
+  catalog._reset();
+  const log = net([tool('book_visit', { name: 'Musa', phone: '2348030000000', when: 'Saturday 4pm', tags: ['st-cap-002', 'bad'] }), text('The team will confirm.')]);
+  await chat({ method: 'POST', headers: {}, body: { message: 'yes' } }, res());
+  const post = log.find((l) => l.u.includes('script.example') && l.opts.method === 'POST');
+  const b = JSON.parse(post.opts.body);
+  assert.equal(b.action, 'book_visit'); assert.equal(b.items, 'ST-CAP-002'); assert.equal(b.when, 'Saturday 4pm');
+});
+
+test('generated pages exist for every product and collection with canonical and schema', () => {
+  const fs = require('fs'); const { PRODUCTS } = require('../api/_knowledge.js');
+  for (const p of PRODUCTS) {
+    const h = fs.readFileSync(`${__dirname}/../p/${p.id}/index.html`, 'utf8');
+    assert.ok(h.includes(`rel="canonical" href="https://www.seentrads.com/p/${p.id}/"`) && h.includes('"@type":"Product"') && h.includes('<h1>'));
+  }
+  for (const c of ['hulla-caps', 'apparels', 'fabrics', 'textiles']) assert.ok(fs.existsSync(`${__dirname}/../collections/${c}/index.html`));
+  assert.ok(fs.readFileSync(`${__dirname}/../sitemap.xml`, 'utf8').includes('/p/st-cap-001/'));
 });

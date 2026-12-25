@@ -1,10 +1,11 @@
 /**
  * Seentrads orders web app. Paste into Extensions > Apps Script in your Google Sheet,
  * change SECRET, then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
- * The sheet needs two tabs: "Products" and "Orders" (see data/*.csv for the headers).
+ * The sheet needs three tabs: "Products", "Orders" and "Visits" (see data/*.csv for the headers).
  */
 const SECRET = 'CHANGE-ME-TO-A-LONG-RANDOM-STRING';
 const ORDERS = 'Orders';
+const VISITS = 'Visits';
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 const digits_ = (s) => String(s || '').replace(/\D/g, '');
@@ -14,6 +15,7 @@ function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: 'bad json' }); }
   if (b.secret !== SECRET) return out_({ ok: false, error: 'auth' });
+  if (b.action === 'book_visit') return bookVisit_(b);
   if (b.action !== 'save_order') return out_({ ok: false, error: 'unknown action' });
   const items = clean_(b.items, 500), phone = digits_(b.phone);
   if (!items || phone.length < 7) return out_({ ok: false, error: 'items and phone are required' });
@@ -26,6 +28,20 @@ function doPost(e) {
     do { id = 'ST-ORD-' + day + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); } while (taken.indexOf(id) >= 0);
     sh.appendRow([id, new Date(), clean_(b.source, 20), clean_(b.name, 80), "'" + phone, clean_(b.city, 80), items, clean_(b.notes, 300), 'New']);
     return out_({ ok: true, order_id: id });
+  } finally { lock.releaseLock(); }
+}
+
+function bookVisit_(b) {
+  const when = clean_(b.when, 120), phone = digits_(b.phone);
+  if (!when || phone.length < 7) return out_({ ok: false, error: 'when and phone are required' });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = SpreadsheetApp.getActive().getSheetByName(VISITS);
+    const day = Utilities.formatDate(new Date(), 'Africa/Lagos', 'yyMMdd');
+    const id = 'ST-VIS-' + day + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    sh.appendRow([id, new Date(), clean_(b.source, 20), clean_(b.name, 80), "'" + phone, when, clean_(b.items, 200), clean_(b.notes, 300), 'New']);
+    return out_({ ok: true, visit_id: id });
   } finally { lock.releaseLock(); }
 }
 

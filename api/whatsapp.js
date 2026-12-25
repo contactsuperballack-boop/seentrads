@@ -129,6 +129,17 @@ async function sendWhatsApp(to, body) {
   return r.ok;
 }
 
+async function sendImage(to, url, caption) {
+  try {
+    const r = await fetch(`${GRAPH}/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + process.env.WHATSAPP_TOKEN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', to, type: 'image', image: { link: url, caption: String(caption || '').slice(0, 900) } }),
+    });
+    if (!r.ok) console.error('WhatsApp image failed', r.status, await r.text());
+  } catch (e) { console.error('WhatsApp image error', e.message); }
+}
+
 async function markRead(id) {
   try {
     await fetch(`${GRAPH}/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
@@ -149,16 +160,17 @@ async function handleMessage(m, profileName) {
   if (overLimit(from)) { await sendWhatsApp(from, LIMIT_MSG); return; }
 
   const turns = await loadHistory(from);
-  let reply, handoff = false;
+  let reply, handoff = false, photos = [];
   try {
     const r = await respond({ channel: 'whatsapp', userId: from, userText: profileName ? `(Customer WhatsApp name: ${profileName})\n${text}` : text, history: turns });
-    reply = r.text; handoff = r.handoff;
+    reply = r.text; handoff = r.handoff; photos = r.photos || [];
     if (!reply) throw new Error('empty reply');
   } catch (e) {
     console.error('assistant failed', e.message);
     reply = FALLBACK; handoff = true;
   }
 
+  for (const ph of photos) await sendImage(from, ph.url, ph.caption);
   await sendWhatsApp(from, reply);
   await saveHistory(from, [...turns, { role: 'user', content: text }, { role: 'assistant', content: reply }]);
 

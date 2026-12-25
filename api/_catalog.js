@@ -61,7 +61,7 @@ function catalogLines(list) {
   return list.map((p) => {
     const price = p.price ? `N${p.price}` : 'price confirmed by the team';
     const sizes = p.sizes.length ? `; sizes ${p.sizes.join(', ')}` : '';
-    return `- ${p.tag}: ${p.type}. ${p.description}${sizes}; ${p.soldOut ? 'SOLD OUT' : price}; ${SITE}/#p-${p.id}`;
+    return `- ${p.tag}: ${p.type}. ${p.description}${sizes}; ${p.soldOut ? 'SOLD OUT' : price}; ${SITE}/p/${p.id}/`;
   }).join('\n');
 }
 

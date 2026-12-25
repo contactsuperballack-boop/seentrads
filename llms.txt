@@ -3,10 +3,13 @@
 > Seentrads Clothing sells textiles, fabrics, jalabiya robes and embroidered Hulla (Hausa) caps to customers in Abuja and Kaduna, Nigeria. Orders are placed on the website or on WhatsApp.
 
 ## Collections
-- [Textiles](https://www.seentrads.com/#shop-textiles): woven textile swatches and rolls
-- [Fabrics](https://www.seentrads.com/#shop-fabrics): suiting swatches and folded cotton fabrics
-- [Apparels](https://www.seentrads.com/#shop-apparels): jalabiya in plain, embroidered and gold-trimmed styles
-- [Hulla Caps](https://www.seentrads.com/#shop-hulla-caps): patterned and felt caps in sizes 22.5, 23 and 23.5
+- [Textiles](https://www.seentrads.com/collections/textiles/): woven textile swatches and rolls
+- [Fabrics](https://www.seentrads.com/collections/fabrics/): suiting swatches and folded cotton fabrics
+- [Apparels](https://www.seentrads.com/collections/apparels/): jalabiya in plain, embroidered and gold-trimmed styles
+- [Hulla Caps](https://www.seentrads.com/collections/hulla-caps/): patterned and felt caps in sizes 22.5, 23 and 23.5
+
+## Products
+Every product has a tag (ST-JAL-001 to ST-JAL-010 jalabiya, ST-CAP-001 to ST-CAP-009 Hulla caps, ST-FAB-001 to 002 fabrics, ST-TEX-001 to 002 textiles) and its own page at https://www.seentrads.com/p/<tag in lowercase>/ . The full list is in the sitemap: https://www.seentrads.com/sitemap.xml
 
 ## Locations
 - [Abuja](https://www.seentrads.com/abuja/)

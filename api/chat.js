@@ -23,7 +23,7 @@ module.exports = async function handler(req, res) {
     .map((t) => ({ role: t.role, content: t.content.slice(0, 1200) }));
   try {
     const r = await respond({ channel: 'web', userId: ip, userText: message, history });
-    res.status(200).json({ reply: r.text, handoff: r.handoff, orderId: r.orderId || null });
+    res.status(200).json({ reply: r.text, handoff: r.handoff, orderId: r.orderId || null, photos: (r.photos || []).map((x) => ({ url: x.url, tag: x.tag })) });
   } catch (e) {
     console.error('chat failed', e.message);
     res.status(200).json({ reply: 'Sorry, I could not answer just now. Please message us on WhatsApp +234 704 401 4405 and a team member will reply.', handoff: true });

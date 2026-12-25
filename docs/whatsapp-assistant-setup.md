@@ -48,8 +48,8 @@ Send a message to the number from your own phone. You should get a reply in a fe
 
 One sheet runs prices, sold-out status and orders for both WhatsApp and the website chat.
 
-1. Create a Google Sheet with two tabs named exactly `Products` and `Orders`.
-2. Import `data/products.csv` into `Products` and `data/orders-header.csv` into `Orders` (File > Import, replace current sheet).
+1. Create a Google Sheet with three tabs named exactly `Products`, `Orders` and `Visits`.
+2. Import `data/products.csv` into `Products` and `data/orders-header.csv` into `Orders`, and `data/visits-header.csv` into `Visits` (File > Import, replace current sheet).
 3. Fill in `Price (NGN)` for each tag. Type `Sold out` in `Status` to stop sales of a tag. Leave blank for in stock. Blank price shows "Price on enquiry".
 4. Products tab: File > Share > Publish to web > choose the `Products` tab and **CSV** > Publish. Copy the link into the Vercel env var `PRODUCTS_CSV_URL`.
 5. Extensions > Apps Script. Paste `apps-script/Code.gs`. Change `SECRET` to a long random string. Deploy > New deployment > Web app > Execute as **Me**, access **Anyone**. Copy the web app URL into `ORDERS_WEBHOOK_URL`, and put the same secret in `ORDERS_KEY`.
@@ -60,3 +60,9 @@ Only product tags already in the catalogue can be ordered. Prices update on the 
 New environment variables: `PRODUCTS_CSV_URL`, `ORDERS_WEBHOOK_URL`, `ORDERS_KEY`. Keep them in Vercel, never in the repo.
 
 Each order gets an ID like `ST-ORD-251221-AB12` and a shareable summary page at `/order/<id>`.
+
+## Guided shopping, photos and visits
+The assistant welcomes customers (shop, order, visit, talk to the team), asks type, size and budget, shows only matching in-stock products with their real photos from `assets/img/`, and records showroom visits in the `Visits` tab (ID like `ST-VIS-251225-AB12`). Budget matching needs prices in the `Products` tab. After editing `Code.gs`, redeploy the Apps Script (Deploy > Manage deployments > edit > New version).
+
+## Search pages
+`node tools/build-pages.js` regenerates `/p/<id>/`, `/collections/<slug>/` and `sitemap.xml` from the catalogue. Run it and commit after changing products or copy. Set `SITE_URL` if the live domain differs from `https://www.seentrads.com`.

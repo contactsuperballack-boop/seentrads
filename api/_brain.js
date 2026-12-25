@@ -51,6 +51,21 @@ const TOOLS = [
     },
   },
   {
+    name: 'search_products',
+    description: 'Find products that fit what the customer wants. Returns only matching, in-stock catalogue items (max 3). Use this whenever the customer gives a type, size or budget.',
+    input_schema: { type: 'object', properties: { type: { type: 'string', enum: ['jalabiya', 'hulla cap', 'fabric', 'textile'] }, size: { type: 'string', description: 'Cap size such as 23' }, max_price: { type: 'integer', description: 'Budget in naira' }, keyword: { type: 'string', description: 'Colour or style word, e.g. black, gold, embroidered' } } },
+  },
+  {
+    name: 'show_photos',
+    description: 'Send the real product photos for up to 3 product tags to the customer. Use after search_products when the customer wants to see them.',
+    input_schema: { type: 'object', properties: { tags: { type: 'array', items: { type: 'string' }, maxItems: 3 } }, required: ['tags'] },
+  },
+  {
+    name: 'book_visit',
+    description: 'Record that the customer will visit the Abuja showroom (open 24/7) or collect an item, so the team expects them. Call only after the customer gave a day/time and said yes.',
+    input_schema: { type: 'object', properties: { name: { type: 'string' }, phone: { type: 'string', description: 'Omit on WhatsApp.' }, when: { type: 'string', description: 'Day and time as the customer said it' }, tags: { type: 'array', items: { type: 'string' }, description: 'Products they want to see, optional' }, notes: { type: 'string' } }, required: ['name', 'when'] },
+  },
+  {
     name: 'order_status',
     description: 'Look up the status of the customer\'s orders. On WhatsApp call with no arguments. On the website chat pass order_id and phone.',
     input_schema: { type: 'object', properties: { order_id: { type: 'string' }, phone: { type: 'string' } } },
@@ -68,6 +83,8 @@ async function sheet(method, params, body) {
     return await r.json();
   } catch (e) { return { ok: false, error: 'order service unavailable' }; } finally { clearTimeout(t); }
 }
+
+const priceNum = (v) => parseFloat(String(v).replace(/,/g, '')) || 0;
 
 async function runTool(name, input, ctx) {
   const catalog = await loadCatalog();
@@ -87,6 +104,31 @@ async function runTool(name, input, ctx) {
     if (!r.ok) return { ok: false, error: r.error || 'could not save' };
     ctx.saved = { id: r.order_id };
     return { ok: true, order_id: r.order_id, order_link: `${SITE}/order/${r.order_id}` };
+  }
+  if (name === 'search_products') {
+    const t = String(input.type || '').toLowerCase(), kw = String(input.keyword || '').toLowerCase().trim();
+    const max = parseInt(input.max_price, 10) || 0, size = String(input.size || '').trim();
+    let hits = catalog.filter((p) => !p.soldOut && (!t || p.type.toLowerCase().startsWith(t.split(' ')[0])) && (!size || p.sizes.includes(size)) && (!kw || p.description.toLowerCase().includes(kw)));
+    if (max) hits = hits.filter((p) => p.price && priceNum(p.price) <= max);
+    return { ok: true, count: hits.length, note: max && !catalog.some((p) => p.price) ? 'prices are not loaded yet, tell the customer the team will confirm prices' : undefined, products: hits.slice(0, 3).map((p) => ({ tag: p.tag, type: p.type, description: p.description, sizes: p.sizes, price: p.price ? 'N' + p.price : 'team confirms price', link: `${SITE}/p/${p.id}/` })) };
+  }
+  if (name === 'show_photos') {
+    const photos = [];
+    for (const tg of (input.tags || []).slice(0, 3)) {
+      const p = catalog.find((x) => x.tag === String(tg).toUpperCase());
+      if (p && !p.soldOut) photos.push({ tag: p.tag, url: `${SITE}/assets/img/${p.id}.webp`, caption: `${p.tag} ${p.description}` });
+    }
+    if (!photos.length) return { ok: false, error: 'no available product matches those tags' };
+    ctx.photos = (ctx.photos || []).concat(photos).slice(0, 3);
+    return { ok: true, sent: photos.map((x) => x.tag), note: 'The photos are attached to your reply automatically. Do not paste image links.' };
+  }
+  if (name === 'book_visit') {
+    const phone = ctx.channel === 'whatsapp' ? ctx.userId : input.phone;
+    const tags = (input.tags || []).map((x) => String(x).toUpperCase()).filter((x) => catalog.some((p) => p.tag === x));
+    const r = await sheet('POST', null, { action: 'book_visit', source: ctx.channel, name: input.name, phone, when: input.when, items: tags.join(', '), notes: input.notes });
+    if (!r.ok) return { ok: false, error: r.error || 'could not save' };
+    ctx.visit = { id: r.visit_id };
+    return { ok: true, visit_id: r.visit_id, note: 'A team member will confirm. The showroom is open 24/7.' };
   }
   if (name === 'order_status') {
     const phone = ctx.channel === 'whatsapp' ? ctx.userId : input.phone;
@@ -115,7 +157,7 @@ async function callClaude(system, messages) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctl.signal,
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5', max_tokens: 500, system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }], tools: TOOLS, messages }),
+      body: JSON.stringify({ model: process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5', max_tokens: 600, system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }], tools: TOOLS, messages }),
     });
     if (!r.ok) throw new Error('Anthropic ' + r.status + ' ' + (await r.text()));
     return await r.json();
@@ -127,7 +169,7 @@ async function respond({ channel, userId, userText, history = [] }) {
   const catalog = await loadCatalog();
   const system = systemPrompt(channel, catalog);
   const messages = toClaudeMessages(history, userText);
-  const ctx = { channel, userId, saved: null };
+  const ctx = { channel, userId, saved: null, photos: null, visit: null };
   let text = '';
   for (let i = 0; i < 4; i++) {
     const j = await callClaude(system, messages);
@@ -141,7 +183,7 @@ async function respond({ channel, userId, userText, history = [] }) {
   }
   if (!text) throw new Error('empty reply');
   const handoff = /\[HANDOFF\]/i.test(text);
-  return { text: text.replace(/\s*\[HANDOFF\]\s*/gi, ' ').trim(), handoff, orderId: ctx.saved && ctx.saved.id };
+  return { text: text.replace(/\s*\[HANDOFF\]\s*/gi, ' ').trim(), handoff, orderId: ctx.saved && ctx.saved.id, photos: ctx.photos || [], visitId: ctx.visit && ctx.visit.id };
 }
 
 module.exports = { respond, systemPrompt, TOOLS, SKILLS, _toClaudeMessages: toClaudeMessages };
