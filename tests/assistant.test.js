@@ -154,3 +154,12 @@ test('generated pages exist for every product and collection with canonical and 
   for (const c of ['hulla-caps', 'apparels', 'fabrics', 'textiles']) assert.ok(fs.existsSync(`${__dirname}/../collections/${c}/index.html`));
   assert.ok(fs.readFileSync(`${__dirname}/../sitemap.xml`, 'utf8').includes('/p/st-cap-001/'));
 });
+
+test('every Hulla cap has a front image and studio assets', () => {
+  const fs = require('fs'); const root = `${__dirname}/..`;
+  for (let n = 1; n <= 9; n++) {
+    const t = `st-cap-00${n}`;
+    for (const f of [`assets/img/${t}.webp`, `assets/img/${t}-front.webp`, `images/${t}.webp`]) assert.ok(fs.existsSync(`${root}/${f}`), f);
+    if (n < 9) for (const f of [`assets/video/${t}.mp4`, `assets/video/${t}.webp`]) assert.ok(fs.existsSync(`${root}/${f}`), f);
+  }
+});

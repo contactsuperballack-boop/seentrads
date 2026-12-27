@@ -28,7 +28,6 @@ Rules: webp, max 1100px wide, no spaces, no capitals, never rename a file once l
 Only the existing catalogue is sold, so new photos are extra views of existing tags. Name them with the tag plus a view word, then tell the assistant which tag they belong to.
 
 ## Cap studio (busts and videos)
-Photos of caps on busts: `assets/img/st-cap-bust-<design>-<view>.webp` (views: front, side, side2, back).
-Turntable videos: `assets/video/st-cap-bust-<design>.mp4` with a poster `assets/video/st-cap-bust-<design>.webp`.
-Wall cards: `st-cap-bust-<design>-card.webp` (3:4 crop of the front view, used in the 3D showroom).
-Designs: bw, floral, lattice, bluegold, goldolive, browndiamond, chevron, brownfelt, greyfelt. To add a design or view, add the files and one line to the `D` list in the cap studio script in `index.html`. Videos are muted, h264, under 300 KB each.
+Each Hulla cap tag is photographed on a bust. The main image is the front view: `assets/img/st-cap-001.webp` (3:4). Other views are `st-cap-001-front.webp`, `-side`, `-side2`, `-back`. The turntable video is `assets/video/st-cap-001.mp4` with a poster `assets/video/st-cap-001.webp`. Videos are muted, h264, under 300 KB.
+
+Designs: 001 Black and white diamond, 002 Brown and gold floral, 003 Dark lattice, 004 Blue and gold, 005 Gold and olive band, 006 Brown diamond, 007 Orange and blue chevron, 008 Brown felt, 009 Grey felt. To add a view, add the file and list it in the `D` array of the cap studio script in `index.html`.

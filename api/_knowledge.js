@@ -13,7 +13,7 @@ const PRODUCTS = [
   "id": "st-cap-001",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Navy and tan patterned Hulla cap on a display head",
+  "description": "Black and white diamond Hulla cap",
   "sizes": [
    "22.5",
    "23",
@@ -25,7 +25,7 @@ const PRODUCTS = [
   "id": "st-cap-002",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Black and white geometric Hulla cap",
+  "description": "Brown and gold floral Hulla cap",
   "sizes": [
    "22.5",
    "23",
@@ -37,7 +37,7 @@ const PRODUCTS = [
   "id": "st-cap-003",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Black and gold embroidered Hulla cap",
+  "description": "Dark lattice Hulla cap",
   "sizes": [
    "22.5",
    "23",
@@ -49,7 +49,7 @@ const PRODUCTS = [
   "id": "st-cap-004",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Hand holding a patterned Hulla cap in a fabric shop",
+  "description": "Blue and gold Hulla cap",
   "sizes": [
    "22.5",
    "23",
@@ -61,7 +61,7 @@ const PRODUCTS = [
   "id": "st-cap-005",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Three embroidered Hulla caps",
+  "description": "Gold and olive band Hulla cap",
   "sizes": [
    "22.5",
    "23",
@@ -73,7 +73,7 @@ const PRODUCTS = [
   "id": "st-cap-006",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Six embroidered Hulla caps on a soft rug",
+  "description": "Brown diamond Hulla cap",
   "sizes": [
    "22.5",
    "23",
@@ -85,7 +85,7 @@ const PRODUCTS = [
   "id": "st-cap-007",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Brown felt cap",
+  "description": "Orange and blue chevron Hulla cap",
   "sizes": [
    "22.5",
    "23",
@@ -97,7 +97,7 @@ const PRODUCTS = [
   "id": "st-cap-008",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Grey felt cap",
+  "description": "Brown felt Hulla cap",
   "sizes": [
    "22.5",
    "23",
@@ -109,7 +109,7 @@ const PRODUCTS = [
   "id": "st-cap-009",
   "type": "Hulla Cap",
   "category": "hulla-caps",
-  "description": "Burgundy felt Hulla cap",
+  "description": "Grey felt Hulla cap",
   "sizes": [
    "22.5",
    "23",
