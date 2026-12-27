@@ -30,4 +30,5 @@ Only the existing catalogue is sold, so new photos are extra views of existing t
 ## Cap studio (busts and videos)
 Photos of caps on busts: `assets/img/st-cap-bust-<design>-<view>.webp` (views: front, side, side2, back).
 Turntable videos: `assets/video/st-cap-bust-<design>.mp4` with a poster `assets/video/st-cap-bust-<design>.webp`.
+Wall cards: `st-cap-bust-<design>-card.webp` (3:4 crop of the front view, used in the 3D showroom).
 Designs: bw, floral, lattice, bluegold, goldolive, browndiamond, chevron, brownfelt, greyfelt. To add a design or view, add the files and one line to the `D` list in the cap studio script in `index.html`. Videos are muted, h264, under 300 KB each.
