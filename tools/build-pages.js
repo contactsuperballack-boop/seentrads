@@ -7,7 +7,7 @@ const { PRODUCTS } = require('../api/_knowledge.js');
 const ROOT = path.join(__dirname, '..');
 const SITE = process.env.SITE_URL || 'https://www.seentrads.com';
 const WA = '2347044014405';
-const V = '?v=2'; // bump when product photos are replaced (images are cached for 30 days)
+const V = '?v=3'; // bump when product photos are replaced (images are cached for 30 days)
 const TODAY = new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -26,8 +26,8 @@ const COLLECTIONS = {
   },
   apparels: {
     name: 'Jalabiya', noun: 'jalabiya', title: 'Jalabiya (Apparels) in Abuja and Kaduna',
-    h1: 'Jalabiya', metaDesc: 'Shop jalabiya in blush, cream, white and gold trim, sage and more from Seentrads Clothing, Abuja. Order on WhatsApp, serving Abuja and Kaduna.',
-    intro: 'Our apparels collection is built around the jalabiya: embroidered jacquard, striped and gold-trimmed styles, plus folded jalabiya fabric. Every piece has a product tag, so you can ask for it by name.',
+    h1: 'Jalabiya', metaDesc: 'Shop jalabiya in white with gold trim, sage, blue-grey and more from Seentrads Clothing, Abuja. Order on WhatsApp, serving Abuja and Kaduna.',
+    intro: 'Our apparels collection is built around the jalabiya: sage, white with gold trim, blue-grey and taupe styles. Every piece has a product tag, so you can ask for it by name.',
     faq: [
       ['Where can I buy jalabiya in Abuja?', 'Visit Seentrads Clothing at Bentell, Gaduwa District, Abuja, open 24 hours a day, 7 days a week, or order on WhatsApp on +234 704 401 4405.'],
       ['How do I order a jalabiya?', 'Pick a product tag from this page, then message it to us on WhatsApp, or tell the Seentrads assistant the tag, your name and your city. A team member confirms availability, price and payment.'],
@@ -36,17 +36,17 @@ const COLLECTIONS = {
   },
   fabrics: {
     name: 'Fabrics', noun: 'fabric', title: 'Fabrics and Suiting in Abuja and Kaduna',
-    h1: 'Fabrics', metaDesc: 'Shop cotton and suiting fabrics in blue, navy, grey, black and green from Seentrads Clothing, Abuja. Order on WhatsApp, serving Abuja and Kaduna.',
-    intro: 'Folded cotton fabrics and suiting swatches in blue, navy, grey, black and green. Ask the team about lengths and pricing for the fabric you want.',
+    h1: 'Fabrics', metaDesc: 'Shop embroidered and jacquard fabrics in blush, cream, beige, plum and blue by the yard from Seentrads Clothing, Abuja. Order on WhatsApp, serving Abuja and Kaduna.',
+    intro: 'Embroidered and jacquard fabrics in blush, cream, beige, plum, blue and grey, sold by the yard. Tell the team the tag and how many yards you need.',
     faq: [
-      ['How do I buy fabric from Seentrads?', 'Choose a product tag, then message us on WhatsApp on +234 704 401 4405 with the tag and the length you need. The team confirms availability and price.'],
+      ['How do I buy fabric from Seentrads?', 'Choose a product tag, then message us on WhatsApp on +234 704 401 4405 with the tag and the number of yards you need. The team confirms availability and price.'],
       ['Can I see the fabric in person?', 'Yes. Visit Bentell, Gaduwa District, Abuja. The showroom is open 24 hours a day, 7 days a week.'],
     ],
   },
   textiles: {
     name: 'Textiles', noun: 'textile', title: 'Textiles in Abuja and Kaduna',
-    h1: 'Textiles', metaDesc: 'Shop woven textile swatches and rolls in rust, tan, purple, maroon and blue from Seentrads Clothing, Abuja. Order on WhatsApp, serving Abuja and Kaduna.',
-    intro: 'Woven textile swatches and rolls in rust, tan, purple, maroon, blue and black. Tell the team the tag you like and they will confirm what is available.',
+    h1: 'Textiles', metaDesc: 'Shop textiles in rust, tan, purple, maroon, blue, navy and grey, sold by the yard, from Seentrads Clothing, Abuja. Order on WhatsApp, serving Abuja and Kaduna.',
+    intro: 'Textile swatches, rolls and folded cotton in rust, tan, purple, maroon, blue, navy and grey, sold by the yard. Tell the team the tag and the yards you need and they will confirm what is available.',
     faq: [
       ['How do I order textiles?', 'Choose a product tag, then message us on WhatsApp on +234 704 401 4405. The team confirms availability, price and delivery.'],
       ['Where is Seentrads?', 'Bentell, Gaduwa District, Abuja, open 24 hours a day, 7 days a week. We serve Abuja and Kaduna.'],

@@ -39,5 +39,57 @@
    "source": "/order/:id",
    "destination": "/api/order?id=:id"
   }
+ ],
+ "redirects": [
+  {
+   "source": "/p/st-jal-001",
+   "destination": "/p/st-fab-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-002",
+   "destination": "/p/st-fab-002/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-003",
+   "destination": "/p/st-fab-003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-004",
+   "destination": "/p/st-fab-004/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-005",
+   "destination": "/p/st-fab-005/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-001/",
+   "destination": "/p/st-fab-001/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-002/",
+   "destination": "/p/st-fab-002/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-003/",
+   "destination": "/p/st-fab-003/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-004/",
+   "destination": "/p/st-fab-004/",
+   "permanent": true
+  },
+  {
+   "source": "/p/st-jal-005/",
+   "destination": "/p/st-fab-005/",
+   "permanent": true
+  }
  ]
 }

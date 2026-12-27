@@ -121,7 +121,7 @@ const PRODUCTS = [
   "id": "st-fab-001",
   "type": "Fabric",
   "category": "fabrics",
-  "description": "Folded stack of cotton fabrics in blue, navy, grey and black",
+  "description": "Blush jacquard fabric with olive and black embroidery",
   "sizes": []
  },
  {
@@ -129,47 +129,31 @@ const PRODUCTS = [
   "id": "st-fab-002",
   "type": "Fabric",
   "category": "fabrics",
-  "description": "Fanned suiting fabric swatches in blue, grey and green",
+  "description": "Cream jacquard fabric with black embroidery",
   "sizes": []
  },
  {
-  "tag": "ST-JAL-001",
-  "id": "st-jal-001",
-  "type": "Jalabiya",
-  "category": "apparels",
-  "description": "Blush jacquard jalabiya with olive and black embroidery",
+  "tag": "ST-FAB-003",
+  "id": "st-fab-003",
+  "type": "Fabric",
+  "category": "fabrics",
+  "description": "Beige striped fabric with chevron embroidery",
   "sizes": []
  },
  {
-  "tag": "ST-JAL-002",
-  "id": "st-jal-002",
-  "type": "Jalabiya",
-  "category": "apparels",
-  "description": "Cream jacquard jalabiya with black embroidery and pocket",
+  "tag": "ST-FAB-004",
+  "id": "st-fab-004",
+  "type": "Fabric",
+  "category": "fabrics",
+  "description": "Folded plum embroidered fabric",
   "sizes": []
  },
  {
-  "tag": "ST-JAL-003",
-  "id": "st-jal-003",
-  "type": "Jalabiya",
-  "category": "apparels",
-  "description": "Beige striped jalabiya with chevron embroidery",
-  "sizes": []
- },
- {
-  "tag": "ST-JAL-004",
-  "id": "st-jal-004",
-  "type": "Jalabiya",
-  "category": "apparels",
-  "description": "Folded plum embroidered jalabiya fabric",
-  "sizes": []
- },
- {
-  "tag": "ST-JAL-005",
-  "id": "st-jal-005",
-  "type": "Jalabiya",
-  "category": "apparels",
-  "description": "Folded blue and grey embroidered jalabiya fabric",
+  "tag": "ST-FAB-005",
+  "id": "st-fab-005",
+  "type": "Fabric",
+  "category": "fabrics",
+  "description": "Folded blue and grey embroidered fabric",
   "sizes": []
  },
  {
@@ -227,11 +211,27 @@ const PRODUCTS = [
   "category": "textiles",
   "description": "Rolls of fabric in purple, maroon, blue and black",
   "sizes": []
+ },
+ {
+  "tag": "ST-TEX-003",
+  "id": "st-tex-003",
+  "type": "Textile",
+  "category": "textiles",
+  "description": "Folded stack of cotton fabrics in blue, navy, grey and black",
+  "sizes": []
+ },
+ {
+  "tag": "ST-TEX-004",
+  "id": "st-tex-004",
+  "type": "Textile",
+  "category": "textiles",
+  "description": "Fanned suiting fabric swatches in blue, grey and green",
+  "sizes": []
  }
 ];
 
 const FACTS = `
-Business: Seentrads Clothing. Sells textiles, fabrics, apparels (jalabiya) and Hulla caps.
+Business: Seentrads Clothing. Sells textiles, fabrics, apparels (jalabiya) and Hulla caps. Textiles and fabrics are sold by the yard.
 Location: Bentell, Gaduwa District, Abuja, Nigeria. Serves customers in Abuja and Kaduna.
 Hours: open 24 hours, 7 days a week.
 Phone and WhatsApp: +234 704 401 4405. Email: seentradscothing@gmail.com. Instagram: @Seentrad_clothing.

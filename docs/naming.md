@@ -3,14 +3,14 @@
 One rule for every product image and product tag.
 
 ## Product tags
-`ST-<TYPE>-<NNN>`, three digits, never reused.
+`ST-<TYPE>-<NNN>`, three digits. Textiles and fabrics are sold by the yard. (2026-12: old FAB-001/002 became TEX-003/004 and old JAL-001 to 005 became FAB-001 to 005.)
 
 | Type | Meaning | Example |
 |------|---------|---------|
 | JAL | Jalabiya | ST-JAL-006 |
 | CAP | Hulla cap | ST-CAP-001 |
 | FAB | Fabric | ST-FAB-001 |
-| TEX | Textile | ST-TEX-002 |
+| TEX | Textile | ST-TEX-003 |
 
 Product names on the site read `<Type> <TAG>`, for example `Hulla Cap ST-CAP-001`. The tag is the same in the website, the Google Sheet and the assistant.
 

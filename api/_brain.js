@@ -44,8 +44,8 @@ const TOOLS = [
         name: { type: 'string' },
         phone: { type: 'string', description: 'Customer phone with country code. Omit on WhatsApp.' },
         city: { type: 'string', description: 'City or delivery area' },
-        items: { type: 'array', items: { type: 'object', properties: { tag: { type: 'string', description: 'Product tag, e.g. ST-CAP-001' }, qty: { type: 'integer', minimum: 1, maximum: 50 }, size: { type: 'string' } }, required: ['tag', 'qty'] } },
-        notes: { type: 'string' },
+        items: { type: 'array', items: { type: 'object', properties: { tag: { type: 'string', description: 'Product tag, e.g. ST-CAP-001' }, qty: { type: 'integer', minimum: 1, maximum: 100, description: 'Pieces; for textiles and fabrics this is the number of yards' }, size: { type: 'string' } }, required: ['tag', 'qty'] } },
+        notes: { type: 'string', description: 'Anything the team should know: colour preference, body measurements and style for a tailoring request, delivery notes' },
       },
       required: ['name', 'city', 'items'],
     },
@@ -95,8 +95,9 @@ async function runTool(name, input, ctx) {
       const p = catalog.find((x) => x.tag === tag);
       if (!p) return { ok: false, error: `unknown product tag ${tag}` };
       if (p.soldOut) return { ok: false, error: `${tag} is sold out` };
-      const qty = Math.max(1, Math.min(50, parseInt(it.qty, 10) || 1));
-      lines.push(`${tag} x${qty}${it.size ? ' (size ' + it.size + ')' : ''}`);
+      const qty = Math.max(1, Math.min(100, parseInt(it.qty, 10) || 1));
+      const yards = /^(Fabric|Textile)$/i.test(p.type); // textiles and fabrics are sold by the yard
+      lines.push(yards ? `${tag} x${qty} yard${qty > 1 ? 's' : ''}` : `${tag} x${qty}${it.size ? ' (size ' + it.size + ')' : ''}`);
     }
     if (!lines.length) return { ok: false, error: 'no items' };
     const phone = ctx.channel === 'whatsapp' ? ctx.userId : input.phone;
@@ -116,7 +117,7 @@ async function runTool(name, input, ctx) {
     const photos = [];
     for (const tg of (input.tags || []).slice(0, 3)) {
       const p = catalog.find((x) => x.tag === String(tg).toUpperCase());
-      if (p && !p.soldOut) photos.push({ tag: p.tag, url: `${SITE}/assets/img/${p.id}.webp?v=2`, caption: `${p.tag} ${p.description}` });
+      if (p && !p.soldOut) photos.push({ tag: p.tag, url: `${SITE}/assets/img/${p.id}.webp?v=3`, caption: `${p.tag} ${p.description}` });
     }
     if (!photos.length) return { ok: false, error: 'no available product matches those tags' };
     ctx.photos = (ctx.photos || []).concat(photos).slice(0, 3);

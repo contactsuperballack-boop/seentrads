@@ -12,7 +12,7 @@ const chat = require('../api/chat.js');
 const products = require('../api/products.js');
 const order = require('../api/order.js');
 
-const CSV = 'Tag,Type,Description,Sizes,Price (NGN),Status\r\nST-CAP-001,Hulla Cap,"Navy, tan cap",22.5 23,"12,500",\r\nST-JAL-006,Jalabiya,,,"45,000",Sold out\r\nST-JAL-001,Jalabiya,,,"30,000",\r\n';
+const CSV = 'Tag,Type,Description,Sizes,Price (NGN),Status\r\nST-CAP-001,Hulla Cap,"Navy, tan cap",22.5 23,"12,500",\r\nST-JAL-006,Jalabiya,,,"45,000",Sold out\r\nST-JAL-007,Jalabiya,,,"30,000",\r\n';
 function res() { const r = { code: 0, body: null, headers: {} }; r.status = (c) => { r.code = c; return r; }; r.json = (b) => { r.body = b; return r; }; r.send = (b) => { r.body = b; return r; }; r.setHeader = (k, v) => { r.headers[k] = v; }; return r; }
 
 // fake network: sheet csv, Apps Script, Claude (scripted)
