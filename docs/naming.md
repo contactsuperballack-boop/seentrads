@@ -31,3 +31,5 @@ Only the existing catalogue is sold, so new photos are extra views of existing t
 Each Hulla cap tag is photographed on a bust. The main image is the front view: `assets/img/st-cap-001.webp` (3:4). Other views are `st-cap-001-front.webp`, `-side`, `-side2`, `-back`. The turntable video is `assets/video/st-cap-001.mp4` with a poster `assets/video/st-cap-001.webp`. Videos are muted, h264, under 300 KB.
 
 Designs: 001 Black and white diamond, 002 Brown and gold floral, 003 Dark lattice, 004 Blue and gold, 005 Gold and olive band, 006 Brown diamond, 007 Orange and blue chevron, 008 Brown felt, 009 Grey felt. To add a view, add the file and list it in the `D` array of the cap studio script in `index.html`.
+
+Showroom cut-outs: `assets/img/st-cap-001-cutout.webp` (transparent background, 3:4) are the bust fronts shown on the 3D Hulla wall. When you replace a photo under an existing file name, bump the `?v=` number wherever that file is referenced, because images are cached for 30 days.

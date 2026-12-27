@@ -133,7 +133,7 @@ test('show_photos attaches real catalogue photos to the chat reply and skips sol
   net([tool('show_photos', { tags: ['ST-CAP-001', 'ST-JAL-006', 'ST-NOPE-9'] }), text('Here are the photos.')]);
   const r = res(); await chat({ method: 'POST', headers: {}, body: { message: 'show me' } }, r);
   assert.deepEqual(r.body.photos.map((p) => p.tag), ['ST-CAP-001']);
-  assert.ok(r.body.photos[0].url.endsWith('/assets/img/st-cap-001.webp'));
+  assert.ok(r.body.photos[0].url.includes('/assets/img/st-cap-001.webp'));
 });
 
 test('book_visit writes a visit row through the sheet', async () => {

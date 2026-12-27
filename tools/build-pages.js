@@ -7,6 +7,7 @@ const { PRODUCTS } = require('../api/_knowledge.js');
 const ROOT = path.join(__dirname, '..');
 const SITE = process.env.SITE_URL || 'https://www.seentrads.com';
 const WA = '2347044014405';
+const V = '?v=2'; // bump when product photos are replaced (images are cached for 30 days)
 const TODAY = new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -91,7 +92,7 @@ const nameOf = (p) => `${p.type} ${p.tag}`;
 const short = (p) => cap(p.description.replace(/ in a fabric shop| on a soft rug| on a display head/i, ''));
 
 function card(p) {
-  return `<a class="card" href="/p/${p.id}/"><img src="/assets/img/${p.id}.webp" alt="${esc(p.description)}" loading="lazy"><b>${p.tag}</b><span>${esc(short(p))}</span></a>`;
+  return `<a class="card" href="/p/${p.id}/"><img src="/assets/img/${p.id}.webp${V}" alt="${esc(p.description)}" loading="lazy"><b>${p.tag}</b><span>${esc(short(p))}</span></a>`;
 }
 
 const out = [];
@@ -100,7 +101,7 @@ function write(rel, html) { const f = path.join(ROOT, rel, 'index.html'); fs.mkd
 // ---------- product pages
 for (const p of PRODUCTS) {
   const col = COLLECTIONS[p.category];
-  const url = `/p/${p.id}/`, img = `/assets/img/${p.id}.webp`;
+  const url = `/p/${p.id}/`, img = `/assets/img/${p.id}.webp${V}`;
   const siblings = PRODUCTS.filter((x) => x.category === p.category && x.id !== p.id);
   const related = siblings.slice(0, 4);
   const sizes = p.sizes.length ? `<p><strong>Sizes:</strong> ${p.sizes.join(', ')}</p>` : '';
@@ -131,7 +132,7 @@ for (const [slug, c] of Object.entries(COLLECTIONS)) {
   const list = PRODUCTS.filter((p) => p.category === slug);
   const url = `/collections/${slug}/`;
   const jsonld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'CollectionPage', '@id': `${SITE}${url}#page`, name: c.title, description: c.metaDesc, url: SITE + url, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/p/${p.id}/`, name: nameOf(p), image: `${SITE}/assets/img/${p.id}.webp` })) } },
+    { '@type': 'CollectionPage', '@id': `${SITE}${url}#page`, name: c.title, description: c.metaDesc, url: SITE + url, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/p/${p.id}/`, name: nameOf(p), image: `${SITE}/assets/img/${p.id}.webp${V}` })) } },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], [c.name, url]].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) },
     { '@type': 'FAQPage', mainEntity: c.faq.map((q) => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) },
   ] };
@@ -147,7 +148,7 @@ for (const [slug, c] of Object.entries(COLLECTIONS)) {
 const urls = [
   { loc: '/', pri: '1.0' }, { loc: '/abuja/', pri: '0.8' }, { loc: '/kaduna/', pri: '0.8' },
   ...Object.keys(COLLECTIONS).map((s) => ({ loc: `/collections/${s}/`, pri: '0.9' })),
-  ...PRODUCTS.map((p) => ({ loc: `/p/${p.id}/`, pri: '0.7', img: `/assets/img/${p.id}.webp`, cap: p.description })),
+  ...PRODUCTS.map((p) => ({ loc: `/p/${p.id}/`, pri: '0.7', img: `/assets/img/${p.id}.webp${V}`, cap: p.description })),
 ];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
