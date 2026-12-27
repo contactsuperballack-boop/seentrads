@@ -664,6 +664,7 @@ header .r{gap:12px}
 <div class="eyebrow mute"><a href="#home" style="border-bottom:1px solid">Home</a> / Shop</div>
 <h1 class="ser" id="stitle" style="font-size:clamp(40px,6vw,88px);line-height:1;margin:16px 0 32px">All pieces</h1>
 <div class="chips" id="chips"></div>
+<button class="stbtn2" id="stbtn2" type="button" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>See the caps on busts · photos and video</button>
 <div class="grid4" id="sgrid" style="margin-top:40px"></div>
 </div></section></div>
 <div id="v-pdp" hidden><section style="padding-top:32px"><div class="wrap" id="pdp"></div></section></div>
@@ -674,12 +675,16 @@ header .r{gap:12px}
 <div class="shh">Swipe to look around · pinch to zoom · tap a piece</div>
 <a id="tag" class="tg" href="#showroom"></a>
 <div class="pl" id="shnav"><button class="on" data-i="0">Store</button><button data-i="1">Fabrics</button><button data-i="2">Hulla Caps</button><button data-i="3">Apparels</button></div>
+<button class="stbtn" id="stbtn" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>Cap studio · photos and video</button>
 <div class="vg"></div><div class="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
 <div id="shp" class="shp" role="dialog" aria-label="Product details"><div class="shpc"><button id="shpx" class="shpx" aria-label="Close">✕</button>
 <div class="shps one" id="shps"><div class="shpf" id="shpf"><img id="shpi" alt="Selected product" draggable="false"></div><div class="shpt" id="shpt"></div><div class="shph">Double-tap or pinch to zoom</div></div>
 <div class="shpd"><div class="eyebrow" id="shpk"></div><h2 class="ser" id="shpn"></h2><div class="shpp" id="shpprice"></div><p class="shpm" id="shpdesc"></p><div id="shpz"></div><button class="btn" id="shpa">Add to cart</button><a class="btn" id="shpl" href="#shop" style="text-align:center">View full page</a></div></div></div>
 <div id="shsplash" class="sps"><div class="spi"><img src="assets/logo-mono.png" alt="Seentrads" style="width:74px;height:auto;margin:0 auto 26px;animation:pulse 1.8s ease-in-out infinite"><div class="spl">OPENING THE SHOWROOM</div><div class="spb"><i id="spbar"></i></div></div></div>
 </div>
+<div id="stu" role="dialog" aria-modal="true" aria-label="Hulla caps on busts: photos and video" aria-hidden="true"><div class="stc"><button id="stux" aria-label="Close">✕</button>
+<div class="sts"><div class="stf"><img id="sti" alt="" draggable="false"><video id="stv" playsinline muted loop controls preload="none"></video></div><div class="stt" id="stt"></div></div>
+<div class="std"><div class="eyebrow">HULLA CAPS ON BUSTS</div><h2 class="ser" id="stn"></h2><p class="stp" id="stp"></p><div class="stdn" id="stdn" role="group" aria-label="Choose a cap design"></div><a class="sta" id="sta" href="#"></a></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <footer class="inv" id="contact">
@@ -694,7 +699,7 @@ header .r{gap:12px}
 <div class="fz mute"><span>© 2026 SEENTRADS CLOTHING</span><span>ABUJA · KADUNA</span><a href="#top">BACK TO TOP</a></div>
 </div></footer>
 
-<script>var IMG={"f1": "assets/img/st-tex-001.webp", "f2": "assets/img/st-fab-002.webp", "f3": "assets/img/st-fab-001.webp", "f4": "assets/img/st-tex-002.webp", "c1": "assets/img/st-cap-005.webp", "c2": "assets/img/st-cap-006.webp", "c3": "assets/img/st-cap-001.webp", "c4": "assets/img/st-cap-002.webp", "c5": "assets/img/st-cap-003.webp", "c6": "assets/img/st-cap-007.webp", "c7": "assets/img/st-cap-008.webp", "c8": "assets/img/st-cap-004.webp", "g1": "assets/img/st-jal-004.webp", "g2": "assets/img/st-jal-005.webp", "g3": "assets/img/st-jal-001.webp", "g4": "assets/img/st-jal-002.webp", "g5": "assets/img/st-jal-003.webp", "a1": "assets/img/st-showroom-art-1.webp", "a2": "assets/img/st-showroom-art-2.webp", "a3": "assets/img/st-showroom-art-3.webp", "c9": "assets/img/st-cap-009.webp", "g6": "assets/img/st-jal-006.webp", "g7": "assets/img/st-jal-007.webp", "g8": "assets/img/st-jal-008.webp", "g9": "assets/img/st-jal-009.webp", "g10": "assets/img/st-jal-010.webp", "g11": "assets/img/st-jal-006-detail.webp", "k_c9": "assets/img/st-cap-009-showroom.webp", "k_c6": "assets/img/st-cap-007-showroom.webp", "k_c7": "assets/img/st-cap-008-showroom.webp", "k_c3": "assets/img/st-cap-001-showroom.webp", "k_c4": "assets/img/st-cap-002-showroom.webp", "k_c5": "assets/img/st-cap-003-showroom.webp", "k_g7": "assets/img/st-jal-007-showroom.webp", "k_g6": "assets/img/st-jal-006-showroom.webp", "k_g3": "assets/img/st-jal-001-showroom.webp", "k_g4": "assets/img/st-jal-002-showroom.webp", "k_g5": "assets/img/st-jal-003-showroom.webp", "k_f3": "assets/img/st-fab-001-showroom.webp", "k_f4": "assets/img/st-tex-002-showroom.webp"};var IMA={"f1": 0.6686, "f2": 0.583, "f3": 0.8019, "f4": 0.7583, "c1": 0.7524, "c2": 1.0, "c3": 0.9932, "c4": 0.7544, "c5": 1.3929, "c6": 1.0318, "c7": 0.956, "c8": 0.8176, "g1": 0.7943, "g2": 0.7616, "g3": 0.7634, "g4": 0.7639, "g5": 0.7587, "a1": 0.7634, "a2": 0.75, "a3": 0.9901, "c9": 0.9626, "g6": 0.6698, "g7": 0.8078, "g8": 0.7905, "g9": 1.1364, "g10": 0.5902, "g11": 0.7469, "k_c9": 1.2888, "k_c6": 1.1156, "k_c7": 1.0288, "k_c3": 0.6971, "k_c4": 1.3173, "k_c5": 1.6198, "k_g7": 0.5718, "k_g6": 0.55, "k_g3": 0.9568, "k_g4": 0.8992, "k_g5": 0.8927, "k_f3": 1.0141, "k_f4": 0.8735};</script>
+<script>var IMG={"stu": "assets/img/st-cap-bust-bw-front.webp", "f1": "assets/img/st-tex-001.webp", "f2": "assets/img/st-fab-002.webp", "f3": "assets/img/st-fab-001.webp", "f4": "assets/img/st-tex-002.webp", "c1": "assets/img/st-cap-005.webp", "c2": "assets/img/st-cap-006.webp", "c3": "assets/img/st-cap-001.webp", "c4": "assets/img/st-cap-002.webp", "c5": "assets/img/st-cap-003.webp", "c6": "assets/img/st-cap-007.webp", "c7": "assets/img/st-cap-008.webp", "c8": "assets/img/st-cap-004.webp", "g1": "assets/img/st-jal-004.webp", "g2": "assets/img/st-jal-005.webp", "g3": "assets/img/st-jal-001.webp", "g4": "assets/img/st-jal-002.webp", "g5": "assets/img/st-jal-003.webp", "a1": "assets/img/st-showroom-art-1.webp", "a2": "assets/img/st-showroom-art-2.webp", "a3": "assets/img/st-showroom-art-3.webp", "c9": "assets/img/st-cap-009.webp", "g6": "assets/img/st-jal-006.webp", "g7": "assets/img/st-jal-007.webp", "g8": "assets/img/st-jal-008.webp", "g9": "assets/img/st-jal-009.webp", "g10": "assets/img/st-jal-010.webp", "g11": "assets/img/st-jal-006-detail.webp", "k_c9": "assets/img/st-cap-009-showroom.webp", "k_c6": "assets/img/st-cap-007-showroom.webp", "k_c7": "assets/img/st-cap-008-showroom.webp", "k_c3": "assets/img/st-cap-001-showroom.webp", "k_c4": "assets/img/st-cap-002-showroom.webp", "k_c5": "assets/img/st-cap-003-showroom.webp", "k_g7": "assets/img/st-jal-007-showroom.webp", "k_g6": "assets/img/st-jal-006-showroom.webp", "k_g3": "assets/img/st-jal-001-showroom.webp", "k_g4": "assets/img/st-jal-002-showroom.webp", "k_g5": "assets/img/st-jal-003-showroom.webp", "k_f3": "assets/img/st-fab-001-showroom.webp", "k_f4": "assets/img/st-tex-002-showroom.webp"};var IMA={"f1": 0.6686, "f2": 0.583, "f3": 0.8019, "f4": 0.7583, "c1": 0.7524, "c2": 1.0, "c3": 0.9932, "c4": 0.7544, "c5": 1.3929, "c6": 1.0318, "c7": 0.956, "c8": 0.8176, "g1": 0.7943, "g2": 0.7616, "g3": 0.7634, "g4": 0.7639, "g5": 0.7587, "a1": 0.7634, "a2": 0.75, "a3": 0.9901, "c9": 0.9626, "g6": 0.6698, "g7": 0.8078, "g8": 0.7905, "g9": 1.1364, "g10": 0.5902, "g11": 0.7469, "k_c9": 1.2888, "k_c6": 1.1156, "k_c7": 1.0288, "k_c3": 0.6971, "k_c4": 1.3173, "k_c5": 1.6198, "k_g7": 0.5718, "k_g6": 0.55, "k_g3": 0.9568, "k_g4": 0.8992, "k_g5": 0.8927, "k_f3": 1.0141, "k_f4": 0.8735};</script>
 <script>
 document.documentElement.classList.add('js');
 var m=document.getElementById('menu'),o=document.getElementById('mo');
@@ -778,7 +783,7 @@ $('feat').innerHTML=['st-cap-001','st-jal-006','st-fab-001','st-jal-007'].map(fu
 
 function renderShop(c){
  var ok=c&&CAT[c],l=ok?P.filter(function(p){return p.c===c}):P;
- $('stitle').textContent=ok?CAT[c]:'All pieces';
+ $('stitle').textContent=ok?CAT[c]:'All pieces';if($('stbtn2'))$('stbtn2').hidden=!(ok&&c==='hulla-caps');
  var ch='<a href="#shop"'+(!ok?' class="on"':'')+'>All</a>';
  for(var k in CAT)ch+='<a href="#shop-'+k+'"'+(k===c?' class="on"':'')+'>'+CAT[k]+'</a>';
  $('chips').innerHTML=ch;
@@ -972,7 +977,11 @@ function buildShow(){
  var g2=G[2];
  g2.add(mesh(rb(3.5,2.5,.05,.03),new T.MeshStandardMaterial({map:woodTex(),roughness:.6}),0,1.7,-S+.06));
  [[2.15,[['k_c9','st-cap-009','Hulla Cap ST-CAP-009',.3],['k_c6','st-cap-007','Hulla Cap ST-CAP-007',.34],['k_c7','st-cap-008','Hulla Cap ST-CAP-008',.34]]],[1.2,[['k_c3','st-cap-001','Hulla Cap ST-CAP-001',.62],['k_c4','st-cap-002','Hulla Cap ST-CAP-002',.3],['k_c5','st-cap-003','Hulla Cap ST-CAP-003',.27]]]].forEach(function(r2){r2[1].forEach(function(c,i){var x=(i-1)*1.1;g2.add(flat(.95,.3,.03,.012,std(0xf6f5f2,.4),x,r2[0]-.015,-S+.2));bb(g2,c[0],{pid:c[1],name:c[2]},x,r2[0],-S+.2,c[3]);g2.add(plate(c[2].split(' ').pop(),.5,.085,x,r2[0]-.13,-S+.36))})});
- art(g2,'a2',.5,.65,-2.7,1.75);leafy(g2,2.6,-S+.8,.9,7);
+ art(g2,'a2',.5,.65,-2.7,1.75);
+ (function(){var a=new T.Group();a.position.set(2.62,2.05,-S+.04);a.add(mesh(new T.BoxGeometry(.56,.94,.05),std(0x14110d,.35),0,0,0));var pm=new T.MeshBasicMaterial({map:tex('stu'),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),pl=new T.Mesh(new T.PlaneGeometry(.46,.82),pm);pl.position.set(0,0,.04);pl.userData={studio:'bw'};pick.push(pl);a.add(pl);
+  var bd=new T.Mesh(new T.CircleGeometry(.075,32),new T.MeshBasicMaterial({color:0xcdaa6c}));bd.position.set(0,-.05,.06);bd.userData={studio:'bw'};pick.push(bd);a.add(bd);
+  var tr=new T.Mesh(new T.CircleGeometry(.035,3),new T.MeshBasicMaterial({color:0x0d0c0a}));tr.position.set(.008,-.05,.065);a.add(tr);
+  g2.add(a);var lb=plate('PHOTOS + VIDEO',.5,.08,2.62,1.46,-S+.07);g2.add(lb)})();leafy(g2,2.6,-S+.8,.9,7);
  // wall 3: apparels on a rail, folded pieces on a wood table
  var g3=G[3],ry=2.1,rz=-S+.5;
  railBar(g3,-1.7,1.7,ry,rz);
@@ -1029,7 +1038,7 @@ function buildShow(){
  cv2.addEventListener('pointerdown',function(e){if(pop)return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];p0=Math.hypot(a.x-b.x,a.y-b.y);z0=zt;pinch=true;drag=null}else{pinch=false;drag={x:e.clientX,t:Date.now()};moved=0;vel=0}lastIn=performance.now();try{cv2.setPointerCapture(e.pointerId)}catch(x){}});
  cv2.addEventListener('pointermove',function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(ptrs);if(ids.length>=2&&p0){var a=ptrs[ids[0]],b=ptrs[ids[1]];zt=clampZ(z0*Math.hypot(a.x-b.x,a.y-b.y)/p0);lastIn=performance.now();return}if(!drag)return;var dx=e.clientX-drag.x;drag.x=e.clientX;moved+=Math.abs(dx);ty+=dx*.0052/zoom;vel=dx*.0031/zoom;lastIn=performance.now()});
  function pup(e){var wasTap=false;if(drag&&!pinch&&moved<=8&&Date.now()-drag.t<=500)wasTap=true;delete ptrs[e.pointerId];if(!Object.keys(ptrs).length){p0=0;drag=null;setTimeout(function(){pinch=false},50)}lastIn=performance.now();
-  if(!wasTap||pop)return;vel=0;var b=cv2.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1),cam);var hit=rc.intersectObjects(pick,false)[0];if(hit&&hit.object.userData.pid)openPop(hit.object.userData)}
+  if(!wasTap||pop)return;vel=0;var b=cv2.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1),cam);var hit=rc.intersectObjects(pick,false)[0];if(hit&&hit.object.userData.pid)openPop(hit.object.userData);else if(hit&&hit.object.userData.studio&&window.openCapStudio)window.openCapStudio(hit.object.userData.studio)}
  cv2.addEventListener('pointerup',pup);cv2.addEventListener('pointercancel',function(e){delete ptrs[e.pointerId];drag=null});
  cv2.addEventListener('wheel',function(e){e.preventDefault();zt=clampZ(zt*Math.exp(-e.deltaY*.0018));lastIn=performance.now()},{passive:false});
  $('zin').onclick=function(){zt=clampZ(zt*1.4);lastIn=performance.now()};$('zout').onclick=function(){zt=clampZ(zt/1.4);lastIn=performance.now()};
@@ -1096,6 +1105,32 @@ window.addEventListener('hashchange',route);route();
 #cwf button{border:0;background:#0D0C0A;color:#F6F3EC;padding:0 22px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}#cwf button:disabled{opacity:.5}
 @media(max-width:560px){#cw{inset:0;width:auto;max-width:none;height:auto;border:0}#cwb.hide{display:none}}
 @media(prefers-reduced-motion:reduce){#cwb i{animation:none}}
+
+/* cap studio: busts + turntable videos */
+#stu{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(6,6,5,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#stu.on{opacity:1;visibility:visible;transition-delay:0s}
+#stu .stc{position:relative;display:flex;width:min(1040px,100%);height:min(680px,100%);background:#151514;color:#F4F4F2;overflow:hidden}
+#stu .sts{position:relative;flex:1.15;min-height:0;background:radial-gradient(circle at 50% 45%,#3a3128,#0e0d0c 72%);display:flex;flex-direction:column}
+#stu .stf{position:relative;flex:1;min-height:0}
+#stu .stf img,#stu .stf video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
+#stu .stf video{display:none;background:#000}
+#stu.vid .stf video{display:block}#stu.vid .stf img{display:none}
+#stu .stt{flex:none;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px 14px}
+#stu .stt button,#stu .stdn button{font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.35);background:none;color:#F4F4F2;cursor:pointer}
+#stu .stt button.on,#stu .stdn button.on{background:#F4F4F2;color:#0a0a0a;border-color:#F4F4F2}
+#stu .std{flex:1;padding:34px 30px 26px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+#stu .std h2{font-size:clamp(28px,3.6vw,44px);line-height:1;margin:0}
+#stu .stp{color:#B5B5B2;margin:0;font-size:14.5px}
+#stu .stdn{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#stu .stdn button{min-height:36px;padding:0 12px;font-size:10.5px}
+#stu .sta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid #F4F4F2;color:#F4F4F2;text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-top:auto}
+#stu .sta:hover{background:#F4F4F2;color:#0a0a0a}
+#stux{position:absolute;top:12px;right:12px;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;font-size:15px;cursor:pointer}
+@media(max-width:760px),(max-aspect-ratio:1/1){#stu .stc{flex-direction:column}#stu .sts{flex:1 1 56%}#stu .std{flex:1 1 44%;padding:16px 20px 20px;gap:10px}#stu .stt{padding:8px 10px 10px}#stu .stt button{padding:0 12px;min-height:36px}#stu .sta{margin-top:6px}}
+.stbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:3;display:none;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#0D0C0A;color:#F6F3EC;font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
+.stbtn.on{display:inline-flex}.stbtn svg{width:14px;height:14px;fill:#CDAA6C}
+.stbtn2{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;margin:0 0 28px;border:1px solid var(--fg);background:none;color:inherit;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.stbtn2[hidden]{display:none}.stbtn2 svg{width:14px;height:14px;fill:currentColor}
 </style>
 <button id="cwb" aria-label="Chat with Seentrads, online 24/7" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><i></i></button>
 <div id="cw" role="dialog" aria-label="Seentrads chat" aria-modal="false"><div class="cwh"><div class="cwt"><b>Seentrads</b><small>Assistant · online 24/7</small></div><button id="cwx" aria-label="Close chat">×</button></div>
@@ -1125,6 +1160,48 @@ window.addEventListener('hashchange',route);route();
  b.addEventListener('click',function(){toggle(true)});document.getElementById('cwx').addEventListener('click',function(){toggle(false)});
  f.addEventListener('submit',function(e){e.preventDefault();send(inp.value)});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('on'))toggle(false)});
+})();
+</script>
+<script>
+(function(){
+var D=[
+{k:'bw',n:'Black and white diamond',tag:'st-cap-002',ph:['front','side','back'],v:1},
+{k:'floral',n:'Brown and gold floral',tag:'st-cap-003',ph:['front','side','back'],v:1},
+{k:'lattice',n:'Dark lattice',ph:['front','side','side2'],v:1},
+{k:'bluegold',n:'Blue and gold',ph:['front','side','back'],v:1},
+{k:'goldolive',n:'Gold and olive band',ph:['front','side','back'],v:1},
+{k:'browndiamond',n:'Brown diamond',ph:[],v:1},
+{k:'chevron',n:'Orange and blue chevron',ph:[],v:1},
+{k:'brownfelt',n:'Brown felt',tag:'st-cap-007',ph:['front','side','back'],v:1},
+{k:'greyfelt',n:'Grey felt',tag:'st-cap-008',ph:['front','side','back'],v:0}];
+var VL={front:'Front',side:'Side',side2:'Side 2',back:'Back'};
+var el=function(i){return document.getElementById(i)},box=el('stu');if(!box)return;
+var img=el('sti'),vid=el('stv'),cur=null,last=null;
+function ph(d,v){return 'assets/img/st-cap-bust-'+d.k+'-'+v+'.webp'}
+function stop(){try{vid.pause()}catch(e){}}
+function showPhoto(d,v){stop();box.classList.remove('vid');img.src=ph(d,v);img.alt=d.n+' Hulla cap on a bust, '+(VL[v]||v).toLowerCase()+' view';mark('p'+v)}
+function showVideo(d){box.classList.add('vid');vid.poster='assets/video/st-cap-bust-'+d.k+'.webp';vid.src='assets/video/st-cap-bust-'+d.k+'.mp4';vid.setAttribute('aria-label',d.n+' Hulla cap turning on a bust');var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});mark('video')}
+function mark(id){[].forEach.call(el('stt').children,function(b){b.classList.toggle('on',b.dataset.m===id)})}
+function pick(k,start){var d=D.filter(function(x){return x.k===k})[0]||D[0];cur=d;
+ el('stn').textContent=d.n;
+ el('stp').textContent=d.tag?'Shown on a bust. This design is Hulla Cap '+d.tag.toUpperCase()+' in our range.':'Shown on a bust. Message us to ask about this design, size and price.';
+ var a=el('sta');if(d.tag){a.textContent='View '+d.tag.toUpperCase();a.href='#p-'+d.tag;a.removeAttribute('target');a.onclick=function(){close()}}else{a.textContent='Ask about this design on WhatsApp';a.href='https://wa.me/2347044014405?text='+encodeURIComponent('Hello Seentrads, I saw the '+d.n.toLowerCase()+' Hulla cap in your cap studio. Please tell me about size and price.');a.target='_blank';a.rel='noopener';a.onclick=null}
+ var t=d.ph.map(function(v){return '<button type="button" data-m="p'+v+'" data-v="'+v+'">'+VL[v]+'</button>'}).join('')+(d.v?'<button type="button" data-m="video" data-v="video">&#9654; Video</button>':'');el('stt').innerHTML=t;
+ [].forEach.call(el('stdn').children,function(b){b.classList.toggle('on',b.dataset.k===d.k);b.setAttribute('aria-pressed',b.dataset.k===d.k)});
+ if(start==='video'&&d.v)showVideo(d);else if(d.ph.length)showPhoto(d,d.ph[0]);else showVideo(d)}
+function open(k,start){last=document.activeElement;el('stdn').innerHTML=D.map(function(d){return '<button type="button" data-k="'+d.k+'" aria-pressed="false">'+d.n+'</button>'}).join('');pick(k||'bw',start);box.classList.add('on');box.setAttribute('aria-hidden','false');el('stux').focus()}
+function close(){stop();box.classList.remove('on','vid');box.setAttribute('aria-hidden','true');vid.removeAttribute('src');try{vid.load()}catch(e){}if(last&&last.focus){try{last.focus()}catch(e){}}}
+el('stt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!cur)return;if(b.dataset.v==='video')showVideo(cur);else showPhoto(cur,b.dataset.v)});
+el('stdn').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.k)});
+el('stux').addEventListener('click',close);
+box.addEventListener('click',function(e){if(e.target===box)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on')){e.stopPropagation();close()}},true);
+[el('stbtn'),el('stbtn2')].forEach(function(b){if(b)b.addEventListener('click',function(){open('bw')})});
+window.openCapStudio=open;
+// show the showroom button only while the Hulla Caps wall is selected
+var nav=el('shnav'),sb=el('stbtn');
+function sync(){var on=nav&&nav.querySelector('button[data-i="2"].on');if(sb)sb.classList.toggle('on',!!on)}
+if(nav){new MutationObserver(sync).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});sync()}
 })();
 </script>
 <script>

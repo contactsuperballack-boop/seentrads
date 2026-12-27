@@ -26,3 +26,8 @@ Rules: webp, max 1100px wide, no spaces, no capitals, never rename a file once l
 
 ## Adding new photos
 Only the existing catalogue is sold, so new photos are extra views of existing tags. Name them with the tag plus a view word, then tell the assistant which tag they belong to.
+
+## Cap studio (busts and videos)
+Photos of caps on busts: `assets/img/st-cap-bust-<design>-<view>.webp` (views: front, side, side2, back).
+Turntable videos: `assets/video/st-cap-bust-<design>.mp4` with a poster `assets/video/st-cap-bust-<design>.webp`.
+Designs: bw, floral, lattice, bluegold, goldolive, browndiamond, chevron, brownfelt, greyfelt. To add a design or view, add the files and one line to the `D` list in the cap studio script in `index.html`. Videos are muted, h264, under 300 KB each.
