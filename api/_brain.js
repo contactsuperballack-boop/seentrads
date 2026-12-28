@@ -117,7 +117,7 @@ async function runTool(name, input, ctx) {
     const photos = [];
     for (const tg of (input.tags || []).slice(0, 3)) {
       const p = catalog.find((x) => x.tag === String(tg).toUpperCase());
-      if (p && !p.soldOut) photos.push({ tag: p.tag, url: `${SITE}/assets/img/${p.id}.webp?v=3`, caption: `${p.tag} ${p.description}` });
+      if (p && !p.soldOut) photos.push({ tag: p.tag, url: `${SITE}/assets/img/${p.id}.webp?v=4`, caption: `${p.tag} ${p.description}` });
     }
     if (!photos.length) return { ok: false, error: 'no available product matches those tags' };
     ctx.photos = (ctx.photos || []).concat(photos).slice(0, 3);

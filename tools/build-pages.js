@@ -7,7 +7,7 @@ const { PRODUCTS } = require('../api/_knowledge.js');
 const ROOT = path.join(__dirname, '..');
 const SITE = process.env.SITE_URL || 'https://www.seentrads.com';
 const WA = '2347044014405';
-const V = '?v=3'; // bump when product photos are replaced (images are cached for 30 days)
+const V = '?v=4'; // bump when product photos are replaced (images are cached for 30 days)
 const TODAY = new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
