@@ -32,7 +32,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/img/st-tex-003.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/st-tex-003-m.webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/st-tex-003.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap"></noscript>
 <style>
@@ -581,7 +582,7 @@ header .r{gap:12px}
 <p class="mute" style="max-width:420px;margin:0">Textiles, apparels and fabrics, from kaftans and abayas to Hulla caps, tailored with classical restraint. Serving Abuja and Kaduna.</p>
 <div><a class="btn" href="#collections" style="margin:0 12px 12px 0">Explore the collection</a><a class="btn" href="#showroom" style="margin:0 0 12px">Enter showroom</a></div>
 </div>
-<div class="v"><div class="kbw"><img data-i="f3" data-eager src="assets/img/st-tex-003.webp" fetchpriority="high" alt="Folded stack of cotton fabrics in blue, navy, grey and black" style="object-position:50% 50%" data-par="0.35" decoding="async" draggable="false"></div><span class="hcap"><i>01</i> Woven textiles</span></div>
+<div class="v"><div class="kbw"><img data-i="f3" data-eager fetchpriority="high" alt="Folded stack of cotton fabrics in blue, navy, grey and black" style="object-position:50% 50%" data-par="0.35" decoding="async" draggable="false"></div><span class="hcap"><i>01</i> Woven textiles</span></div>
 </section>
 
 <div class="strip wrap" aria-label="Highlights"><span>Abuja · Kaduna</span><span>Order on WhatsApp</span><span>Virtual showroom</span><span>Best collection</span></div>
@@ -663,6 +664,7 @@ header .r{gap:12px}
 <div id="v-shop" hidden><section style="padding-top:clamp(28px,4vw,48px);padding-bottom:40px"><div class="wrap">
 <div class="eyebrow mute"><a href="#home" style="border-bottom:1px solid">Home</a> / Shop</div>
 <h1 class="ser" id="stitle" style="font-size:clamp(40px,6vw,88px);line-height:1;margin:16px 0 32px">All pieces</h1>
+<div class="sop" id="sop" hidden></div>
 <div class="chips" id="chips"></div>
 <button class="stbtn2" id="stbtn2" type="button" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>See the caps on busts · photos and video</button>
 <div class="grid4" id="sgrid" style="margin-top:40px"></div>
@@ -735,7 +737,14 @@ function galInit(p){var g=$('pg'),pm=$('pm');if(!g||!pm)return;var d=(window.CAP
   else pm.innerHTML='<img src="assets/img/'+d.k+'-'+v+'.webp" alt="'+d.n+' Hulla cap on a bust, '+(window.CAPL[v]||v).toLowerCase()+' view" decoding="async">';
   var i=pm.querySelector('img');if(i&&v!=='front')i.removeAttribute('data-i')}}
 function im(k,x){return '<img data-i="'+k+'" alt="'+AL[k]+'" style="object-position:'+(POS[k]||'50% 50%')+'" decoding="async"'+(x||'')+'>'}
-function hyd(r){(r||document).querySelectorAll('img[data-i]').forEach(function(e){var up=function(){e.classList.add('ld')};if(!e.getAttribute('src')){e.addEventListener('load',up,{once:true});if(e.getAttribute('data-eager')===null)e.loading='lazy';e.src=IMG[e.getAttribute('data-i')]}else if(e.complete&&e.naturalWidth)up();else e.addEventListener('load',up,{once:true})})}
+var OPN={'textiles':{i:'f3',h:'Cloth, by the yard.',p:'Rolls and folded cotton in rust, tan, navy and grey. Tell us the tag and the yards you need.'},
+'fabrics':{i:'g2',h:'Cut to your length.',p:'Embroidered and jacquard fabrics in blush, cream, beige, plum and blue, sold by the yard for your tailor or ours.'},
+'apparels':{i:'g6',h:'Ready to wear.',p:'Jalabiya in sage, white with gold trim, blue-grey and taupe. Sizing confirmed by the team on WhatsApp.'},
+'hulla-caps':{i:'c3',h:'The Hulla cap, in full view.',p:'Nine designs on busts, with side, back and turntable video. Sizes 22.5, 23 and 23.5.'}};
+function opener(c){var o=$('sop'),d=OPN[c];if(!o)return;if(!d){o.hidden=true;o.innerHTML='';return}
+ o.hidden=false;o.setAttribute('data-c',c);o.innerHTML='<div class="sopi">'+im(d.i)+'</div><div class="sopt"><h2 class="ser">'+d.h+'</h2><p>'+d.p+'</p></div>';hyd(o)}
+function sm(s){return(window.innerWidth<=700&&/assets\/img\/st-(tex|fab|jal)-\d+(-detail)?\.webp$/.test(s))?s.replace('.webp','-m.webp'):s}
+function hyd(r){(r||document).querySelectorAll('img[data-i]').forEach(function(e){var up=function(){e.classList.add('ld')};if(!e.getAttribute('src')){e.addEventListener('load',up,{once:true});if(e.getAttribute('data-eager')===null)e.loading='lazy';e.src=sm(IMG[e.getAttribute('data-i')])}else if(e.complete&&e.naturalWidth)up();else e.addEventListener('load',up,{once:true})})}
 var fio=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in2');fio.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'}):null;
 function fu(r){(r||document).querySelectorAll('.fu:not(.seen)').forEach(function(e,i){e.classList.add('seen');e.style.setProperty('--d',(i%5)*80+'ms');if(fio)fio.observe(e);else e.classList.add('in2')})}
 var par=[],pt=[];function pscan(){par=[].slice.call(document.querySelectorAll('[data-par]'));pt=[].slice.call(document.querySelectorAll('[data-pt]'))}
@@ -806,7 +815,7 @@ $('feat').innerHTML=['st-cap-001','st-jal-006','st-tex-003','st-jal-007'].map(fu
 
 function renderShop(c){
  var ok=c&&CAT[c],l=ok?P.filter(function(p){return p.c===c}):P;
- $('stitle').textContent=ok?CAT[c]:'All pieces';if($('stbtn2'))$('stbtn2').hidden=!(ok&&c==='hulla-caps');
+ $('stitle').textContent=ok?CAT[c]:'All pieces';opener(ok?c:'');if($('stbtn2'))$('stbtn2').hidden=!(ok&&c==='hulla-caps');
  var ch='<a href="#shop"'+(!ok?' class="on"':'')+'>All</a>';
  for(var k in CAT)ch+='<a href="#shop-'+k+'"'+(k===c?' class="on"':'')+'>'+CAT[k]+'</a>';
  $('chips').innerHTML=ch;
@@ -826,8 +835,10 @@ function renderPdp(id){
  '<p class="mute" style="margin:0 0 28px">'+desc(p)+'</p>'+sz+
  (yd(p)?'<div class="eyebrow">Length, sold by the yard</div>':'')+'<div class="qty"><button id="qm" aria-label="'+(yd(p)?'Fewer yards':'Decrease quantity')+'">−</button><span id="qv">1'+(yd(p)?' yd':'')+'</span><button id="qp" aria-label="'+(yd(p)?'More yards':'Increase quantity')+'">+</button></div>'+
  '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px"><button class="btn" id="add" style="background:var(--fg);color:var(--bg);flex:1;min-width:200px">Add to cart</button><a class="btn" href="'+wa(p.n,p)+'" target="_blank" rel="noopener" style="flex:1;min-width:200px;text-align:center">Order on WhatsApp</a></div>'+
+ (yd(p)?acc('How many yards?','The yards you need depend on the style and your size. Tell us what you want made and your size on WhatsApp, and the team will confirm the yardage before you pay.')+'<button type="button" class="tl" id="tl">Want this made up? Ask our tailor assistant</button>':'')+
  acc('Delivery','Tell us your city on WhatsApp and we will confirm availability before you order.')+(p.s?acc('Size guide','Measure around your head just above the eyebrows and ears, pick the closest labelled size, and WhatsApp us if you are between sizes.'):'')+'</div></div>'+
- '<h2 class="ser" style="font-size:clamp(30px,4vw,56px);margin:96px 0 32px">You may also like</h2><div class="grid4">'+more+'</div>';
+ '<h2 class="ser" style="font-size:clamp(30px,4vw,56px);margin:96px 0 32px">You may also like</h2><div class="grid4">'+more+'</div>'+
+ '<div class="obar"><a class="btn" href="'+wa(p.n,p)+'" target="_blank" rel="noopener">Order on WhatsApp</a><button class="btn" id="add2" type="button">Add to cart</button></div>';
  $('pdp').querySelectorAll('.acc>button').forEach(function(b){b.onclick=function(){var a=b.parentNode,o=a.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
  if(p.s)$('os').onclick=function(e){var b=e.target.closest('button');if(!b)return;sel.s=b.getAttribute('data-s');[].forEach.call($('os').children,function(x){x.setAttribute('aria-pressed',x===b)})};
  var qmax=sel.u?100:9,qs=sel.u?' yd':'';
@@ -838,6 +849,8 @@ function renderPdp(id){
   var f=cart.filter(function(i){return i.id===sel.p.id&&i.s===sel.s})[0];
   if(f)f.q+=sel.q;else cart.push({id:sel.p.id,n:sel.p.n,s:sel.s,q:sel.q,u:sel.u?'yd':''});
   cc();toast('Added to cart')};
+ if($('tl'))$('tl').onclick=function(){var b=$('cwb');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();setTimeout(function(){var i=$('cwi');if(i){i.value='I would like '+p.n+' made up';i.focus()}},250)};
+ if($('add2'))$('add2').onclick=function(){$('add').click()};
  galInit(p);hyd($('pdp'));fu($('pdp'));
  return true;
 }
@@ -1132,6 +1145,31 @@ window.addEventListener('hashchange',route);route();
 @media(max-width:560px){#cw{inset:0;width:auto;max-width:none;height:auto;border:0}#cwb.hide{display:none}}
 @media(prefers-reduced-motion:reduce){#cwb i{animation:none}}
 
+/* product page: tailor link and mobile order bar */
+.tl{display:block;width:100%;margin:0 0 28px;padding:14px 0;border:0;border-bottom:1px solid var(--fg);background:none;color:inherit;font:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-align:left;cursor:pointer;min-height:44px}
+.obar{display:none}
+@media(max-width:700px){
+ .obar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--mist)}
+ .obar .btn{min-height:48px;text-align:center;justify-content:center;padding:0 8px;font-size:10.5px}
+ .obar #add2{background:var(--fg);color:var(--bg)}
+ #v-pdp:not([hidden]){padding-bottom:84px}
+ body:has(#v-pdp:not([hidden]) .obar) #cwb{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+/* type polish */
+h1,h2,h3,.ser{text-wrap:balance;font-feature-settings:"liga","kern","dlig"}
+h1.ser,.hero h1{letter-spacing:-.015em}
+p{text-wrap:pretty}
+::selection{background:var(--fg);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #C9A961;outline-offset:3px}
+/* collection opener */
+.sop{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch;margin:0 0 36px;height:clamp(240px,32vw,400px);background:var(--ibg);color:var(--ifg)}
+.sop[hidden]{display:none}
+.sopi{overflow:hidden;position:relative;min-height:0}.sopi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sopt{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(22px,4vw,56px)}
+.sopt h2{margin:0;font-weight:400;font-size:clamp(28px,3.6vw,52px);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.sopt p{margin:0;max-width:34ch;color:var(--imute);font-size:15px;line-height:1.6}
+@media(max-width:700px){.sop{grid-template-columns:1fr;height:auto}.sopi{aspect-ratio:16/10}}
+#sop[data-c=hulla-caps] img{object-position:50% 6%!important}
+@media(max-width:700px){#sop[data-c=hulla-caps] .sopi{aspect-ratio:1/1}}
 /* product gallery for caps */
 .pcol{min-width:0}.pm video,.pm>img.alt{width:100%;height:100%;object-fit:contain;display:block;background:#0e0d0c}.pm video{background:#000}
 .pm img:not([data-i]){width:100%;height:100%;object-fit:contain;display:block;background:#E9E6DF}
