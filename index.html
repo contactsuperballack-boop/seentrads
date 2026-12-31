@@ -555,6 +555,20 @@ header .r{gap:12px}
 .shd h2,.hshead h2{font-size:clamp(38px,11vw,56px)!important}
 }
 @media (prefers-reduced-motion:reduce){.walkbg img{transform:none!important}}
+/* desktop: sections sized to the screen, not the width */
+.walk{--ifg:#F4F4F2;--imute:#C9C7C2;--ibg:#0A0A0A;color:#F4F4F2}
+.walk h2,.walk p,.walk .eyebrow{color:#F4F4F2}.walk p{color:#D6D4CF}
+@media(min-width:1000px) and (min-height:560px){
+ section:not(.hero):not(.walk):not(#lookbook){padding-top:clamp(40px,7.5vh,92px);padding-bottom:clamp(40px,7.5vh,92px)}
+ section.walk{padding-top:clamp(64px,13vh,150px);padding-bottom:clamp(64px,13vh,150px)}
+ .occ a{padding:clamp(12px,2.4vh,26px) 0;font-size:clamp(26px,min(5vw,7vh),56px)}
+ .akc article{padding:clamp(18px,2.6vh,30px) clamp(22px,2.4vw,36px)}
+ .fqg{grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.4vw,40px)}
+ .fq{padding-top:clamp(14px,2.2vh,22px)}
+ #featured .grid4 .im{aspect-ratio:auto;height:clamp(200px,34vh,340px)}
+ footer#contact{padding-top:clamp(48px,9vh,110px);padding-bottom:clamp(48px,9vh,110px)}
+ section#abuja-kaduna>.wrap+.wrap{margin-top:clamp(28px,5vh,56px)}
+}
 </style>
 </head>
 <body>
